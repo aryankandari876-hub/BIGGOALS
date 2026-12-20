@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIGGOALS | Online Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .announcement {
+      background: #fff;
+      color: #080808;
+      text-align: center;
+      padding: 12px;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #333;
+      flex-wrap: wrap;
+      background: #080808;
+    }
+
+    .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 35px;
+      font-weight: 800;
+      line-height: .8;
+      color: #fff;
+    }
+
+    .brand span { color: #aaa; }
+
+    .brand small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 8px;
+      letter-spacing: 3px;
+      margin-top: 9px;
+      color: #aaa;
+    }
+
+    .back-link {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid #fff;
+      padding: 13px 18px;
+      color: #fff;
+    }
+
+    .back-link:hover {
+      background: #fff;
+      color: #080808;
+    }
+
+    .store-hero {
+      background: #111;
+      color: #fff;
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .store-hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(65px, 10vw, 115px);
+      line-height: .9;
+      margin: 20px 0;
+    }
+
+    .store-hero p:last-child {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .store {
+      padding: 65px 7%;
+      background: #080808;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .toolbar h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 38px;
+      color: #fff;
+    }
+
+    #search {
+      padding: 13px 16px;
+      border: 1px solid #555;
+      background: #171717;
+      color: #fff;
+      min-width: 230px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #search::placeholder {
+      color: #999;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .filter {
+      padding: 12px 18px;
+      border: 1px solid #444;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: #fff;
+      color: #080808;
+      border-color: #fff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #151515;
+      border: 1px solid #333;
+      color: #fff;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px #00000040;
+    }
+
+    .product-image {
+      height: 290px;
+      position: relative;
+      background: #222;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fff;
+      color: #080808;
+      padding: 8px 10px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      z-index: 1;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .category {
+      font-size: 9px;
+      color: #aaa;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .product-info h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      margin-top: 9px;
+      color: #fff;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 12px 0;
+      color: #fff;
+    }
+
+    .product-info label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .product-info select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #555;
+      background: #222;
+      color: #fff;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fff;
+      color: #080808;
+      border: 1px solid #fff;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 10px;
+    }
+
+    .add-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px;
+      color: #aaa;
+    }
+
+    .bag {
+      margin-top: 65px;
+      padding: 30px;
+      background: #171717;
+      color: #fff;
+    }
+
+    .bag h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    .bag-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid #444;
+      font-size: 13px;
+    }
+
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      margin-left: 12px;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 20px;
+      color: #fff;
+    }
+
+    .checkout {
+      display: block;
+      margin: 20px 0 0 auto;
+      padding: 15px 22px;
+      background: #fff;
+      color: #080808;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .checkout:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    footer {
+      background: #050505;
+      color: #fff;
+      text-align: center;
+      padding: 40px 15px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    @media(max-width: 1000px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 550px) {
+      header { padding: 20px 5%; }
+      .store { padding: 45px 5%; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { height: 360px; }
+      .toolbar { align-items: stretch; }
+      #search { width: 100%; }
+      .store-hero { padding: 65px 5%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    BUILT FOR BIGGER GOALS. MADE FOR YOUR STYLE.
+  </div>
+
+  <header>
+    <a href="index.html" class="brand">
+      BIG<span>GOALS</span>
+      <small>PREMIUM MENSWEAR</small>
+    </a>
+
+    <a href="index.html" class="back-link">← BACK TO HOME</a>
+  </header>
+
+  <section class="store-hero">
+    <p class="eyebrow">THE BIGGOALS COLLECTION</p>
+    <h1>FIND YOUR<br>STYLE.</h1>
+    <p>Explore premium clothing made for everyday confidence.</p>
+  </section>
+
+  <main class="store">
+
+    <div class="toolbar">
+      <h2>ALL PRODUCTS</h2>
+      <input id="search" type="search" placeholder="Search clothing...">
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-category="All">ALL</button>
+      <button class="filter" data-category="T-Shirts">T-SHIRTS</button>
+      <button class="filter" data-category="Oversized">OVERSIZED</button>
+      <button class="filter" data-category="Joggers">JOGGERS</button>
+      <button class="filter" data-category="Shorts">SHORTS</button>
+      <button class="filter" data-category="Sando">SANDO</button>
+      <button class="filter" data-category="Hoodies">HOODIES</button>
+      <button class="filter" data-category="Tracksuits">TRACKSUITS</button>
+    </div>
+
+    <section class="product-grid" id="productGrid"></section>
+
+    <section class="bag">
+      <h2>YOUR SHOPPING BAG (<span id="bagCount">0</span>)</h2>
+      <div id="bagItems">Your bag is empty.</div>
+      <div class="total" id="total">TOTAL: ₹0</div>
+      <button class="checkout" id="checkout">ORDER ON WHATSAPP ↗</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="brand">BIG<span>GOALS</span></div>
+    <p>PREMIUM MENSWEAR · © 2026 BIGGOALS</p>
+  </footer>
+
+  <script>
+    const products = [
+      {name:"Essential Jogger Lower",category:"Joggers",price:899,image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=85",tag:"BESTSELLER"},
+      {name:"Signature Classic T-Shirt",category:"T-Shirts",price:699,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=85",tag:"SIGNATURE"},
+      {name:"Classic Premium Sando",category:"Sando",price:499,image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=85",tag:"ESSENTIAL"},
+      {name:"Urban Oversized Tee",category:"Oversized",price:799,image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=700&q=85",tag:"TRENDING"},
+      {name:"Premium Black Joggers",category:"Joggers",price:999,image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=85",tag:"NEW"},
+      {name:"Everyday Cotton Tee",category:"T-Shirts",price:599,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=85",tag:"DAILY WEAR"},
+      {name:"Streetwear Oversized",category:"Oversized",price:849,image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=700&q=85",tag:"POPULAR"},
+      {name:"Active Training Shorts",category:"Shorts",price:549,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=700&q=85",tag:"ACTIVE"},
+      {name:"Classic Gym Shorts",category:"Shorts",price:499,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=700&q=85",tag:"COMFORT"},
+      {name:"Athletic Sando",category:"Sando",price:449,image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=85",tag:"ACTIVE"},
+      {name:"Premium White Hoodie",category:"Hoodies",price:1299,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&q=85",tag:"PREMIUM"},
+      {name:"Classic Black Hoodie",category:"Hoodies",price:1399,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&q=85",tag:"POPULAR"},
+      {name:"Urban Tracksuit Set",category:"Tracksuits",price:1799,image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=700&q=85",tag:"NEW"},
+      {name:"Sport Tracksuit",category:"Tracksuits",price:1899,image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=700&q=85",tag:"SPORT"},
+      {name:"Relaxed Fit Joggers",category:"Joggers",price:949,image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=85",tag:"COMFORT"},
+      {name:"Classic Grey Tee",category:"T-Shirts",price:649,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=85",tag:"CLASSIC"},
+      {name:"Essential Oversized Tee",category:"Oversized",price:749,image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=700&q=85",tag:"ESSENTIAL"},
+      {name:"Training Gym Shorts",category:"Shorts",price:599,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=700&q=85",tag:"TRAINING"},
+      {name:"Signature Sando",category:"Sando",price:499,image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=85",tag:"SIGNATURE"},
+      {name:"Premium Street Hoodie",category:"Hoodies",price:1499,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&q=85",tag:"LIMITED"}
+    ];
+
+    let cart = [];
+    let activeCategory = "All";
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search");
+
+    function renderProducts() {
+      const term = search.value.toLowerCase();
+
+      const filtered = products
+        .map((product, index) => ({...product, index}))
+        .filter(product =>
+          (activeCategory === "All" || product.category === activeCategory) &&
+          product.name.toLowerCase().includes(term)
+        );
+
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="empty">NO PRODUCTS FOUND</p>';
+        return;
+      }
+
+      filtered.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-image";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = product.tag;
+
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+        img.loading = "lazy";
+
+        imageWrap.append(tag, img);
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const category = document.createElement("p");
+        category.className = "category";
+        category.textContent = "BIGGOALS / " + product.category.toUpperCase();
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "₹" + product.price;
+
+        const label = document.createElement("label");
+        label.textContent = "SELECT SIZE";
+
+        const select = document.createElement("select");
+        ["Choose size", "S", "M", "L", "XL", "XXL"].forEach((size, i) => {
+          const option = document.createElement("option");
+          option.value = i === 0 ? "" : size;
+          option.textContent = size;
+          select.appendChild(option);
+        });
+
+        const button = document.createElement("button");
+        button.className = "add-btn";
+        button.textContent = "ADD TO BAG +";
+
+        button.addEventListener("click", () => {
+          if (!select.value) {
+            alert("Please select your size first!");
+            return;
+          }
+
+          cart.push({
+            name: product.name,
+            price: product.price,
+            size: select.value
+          });
+
+          updateBag();
+          button.textContent = "ADDED ✓";
+          setTimeout(() => button.textContent = "ADD TO BAG +", 1000);
+        });
+
+        info.append(category, name, price, label, select, button);
+        card.append(imageWrap, info);
+        grid.appendChild(card);
+      });
+    }
+
+    function updateBag() {
+      const bagItems = document.getElementById("bagItems");
+      const bagCount = document.getElementById("bagCount");
+      const total = document.getElementById("total");
+
+      bagCount.textContent = cart.length;
+      bagItems.innerHTML = "";
+
+      let sum = 0;
+
+      if (!cart.length) {
+        bagItems.textContent = "Your bag is empty.";
+      }
+
+      cart.forEach((item, index) => {
+        sum += item.price;
+
+        const row = document.createElement("div");
+        row.className = "bag-row";
+
+        const name = document.createElement("span");
+        name.textContent = `${item.name} / SIZE ${item.size}`;
+
+        const right = document.createElement("span");
+        right.textContent = `₹${item.price}`;
+
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.textContent = "REMOVE";
+        remove.addEventListener("click", () => {
+          cart.splice(index, 1);
+          updateBag();
+        });
+
+        right.appendChild(remove);
+        row.append(name, right);
+        bagItems.appendChild(row);
+      });
+
+      total.textContent = "TOTAL: ₹" + sum;
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+
+        document.querySelectorAll(".filter").forEach(filter => {
+          filter.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderProducts();
+      });
+    });
+
+    search.addEventListener("input", renderProducts);
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Your shopping bag is empty!");
+        return;
+      }
+
+      let message = "Hello BIGGOALS! I want to order:%0A%0A";
+      let sum = 0;
+
+      cart.forEach(item => {
+        message += `- ${item.name} | Size: ${item.size} | ₹${item.price}%0A`;
+        sum += item.price;
+      });
+
+      message += `%0ATotal: ₹${sum}`;
+
+      window.open(
+        "https://wa.me/919983158888?text=" + message,
+        "_blank"
+      );
+    });
+
+    renderProducts();
+    updateBag();
+  </script>
+
+</body>
+</html>
